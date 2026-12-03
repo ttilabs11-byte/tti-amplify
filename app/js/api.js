@@ -19,6 +19,12 @@ const FRIENDLY = [
   [/duplicate key value.*departments_name_key/i, 'That department already exists.'],
   [/posts_url_live_key/i, 'That LinkedIn post is already in the app.'],
   [/starters_ok|posts_starters_check/i, 'Up to 5 starters, each 280 characters or fewer.'],
+  [/Auth session missing/i, 'Your session ended. Please sign in again.'],
+  [/aborted/i, 'Could not reach the server. Check your connection.'],
+  [/rate limit/i, 'Too many tries. Wait a minute and try again.'],
+  [/Account is not active/i, 'This account is not active. Ask HR for help.'],
+  [/Post not found/i, 'This post is no longer in the app.'],
+  [/Open the post on LinkedIn first/i, 'Open the post on LinkedIn first.'],
 ];
 
 function friendly(error) {

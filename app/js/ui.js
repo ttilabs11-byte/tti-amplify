@@ -121,7 +121,11 @@ export function toast(message, { type = 'info', action, onAction, ms = TOAST_MS 
 
 export function errorText(err) {
   if (!navigator.onLine) return 'You are offline. Check your connection and try again.';
-  return err?.message || 'Something went wrong. Please try again.';
+  const msg = String(err?.message || '');
+  if (/failed to fetch|networkerror|load failed/i.test(msg)) return 'Could not reach the server. Check your connection.';
+  if (/permission denied|row-level security/i.test(msg)) return 'Your account cannot do this. Ask your admin if you need access.';
+  if (/^[A-Z][^{}<>"_]*[.!?]$/.test(msg) && msg.length < 140 && !/violates|constraint|schema|column|relation|undefined|null|status code|JSON|PGRST|missing!|aborted/i.test(msg)) return msg;
+  return 'Something went wrong on our side. Please try again in a moment.';
 }
 
 // Sheets ------------------------------------------------------------------------

@@ -328,7 +328,7 @@ p { margin: 0; }
 .ring .bar { stroke: url(#ringGrad); stroke-linecap: round; transition: stroke-dashoffset 900ms var(--ease); }
 .ring .num { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
 .ring .num b { font: 800 30px/1 var(--font-display); letter-spacing: -.03em; }
-.ring .num small { font-size: 11px; color: #C9D6EE; margin-top: 4px; letter-spacing: .04em; text-transform: uppercase; }
+.ring .num small { font-size: 12px; color: #C9D6EE; margin-top: 4px; }
 /* Tabs -------------------------------------------------------------------- */
 .tabs { display: flex; gap: 6px; margin: 24px 0 14px; }
 .tab {
@@ -350,8 +350,8 @@ p { margin: 0; }
 }
 .post.flash { border-color: var(--primary); box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 18%, transparent), var(--shadow-2); }
 .post-meta { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-3); font-weight: 500; }
-.post-meta .chip-new { background: var(--warn-bg); color: var(--warn); font-weight: 700; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; }
-.post-meta .chip-done { background: var(--ok-bg); color: var(--ok); font-weight: 700; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; }
+.post-meta .chip-new { background: var(--warn-bg); color: var(--warn); font-weight: 600; font-size: 12.5px; padding: 3px 9px; border-radius: 999px; }
+.post-meta .chip-done { background: var(--ok-bg); color: var(--ok); font-weight: 600; font-size: 12.5px; padding: 3px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; }
 .post-meta .chip-done svg { width: 12px; height: 12px; }
 .post-meta .grow { flex: 1; }
 .post h2 { font-size: 19px; font-weight: 700; margin: 10px 0 0; line-height: 1.25; overflow-wrap: anywhere; }
@@ -491,7 +491,7 @@ p { margin: 0; }
   width: 40px; height: 40px; border-radius: 12px; flex: none; display: grid; place-items: center;
   font: 700 14px/1 var(--font-display); color: #fff; background: var(--c, var(--blue-400));
 }
-.badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; letter-spacing: .03em; }
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
 .badge svg { width: 12px; height: 12px; }
 .badge.admin { background: var(--blue-100); color: var(--primary); }
 .badge.off { background: var(--danger-bg); color: var(--danger); }
@@ -568,7 +568,7 @@ p { margin: 0; }
 .chip-boost { white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; background: var(--warn-bg); color: var(--warn); font-size: 12px; font-weight: 700; }
 .chip-boost svg { width: 13px; height: 13px; }
 .starter { display: grid; gap: 8px; margin-top: 14px; padding: 14px; border-radius: 14px; background: var(--blue-50); border: 1px solid var(--blue-100); }
-.starter-label { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--primary); }
+.starter-label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--primary); }
 .starter-label svg { width: 14px; height: 14px; }
 .starter-text { margin: 0; font-size: 15px; line-height: 1.45; color: var(--text); overflow-wrap: anywhere; }
 .older { margin-top: 28px; }
