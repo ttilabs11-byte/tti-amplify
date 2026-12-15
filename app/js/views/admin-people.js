@@ -283,7 +283,7 @@ function departmentsCard() {
       const name = input.value.trim();
       if (!name || name === d.name) return;
       await api.renameDepartment(d.id, name);
-      await loadDepartments();
+      await loadDepartments(true);
       toast('Renamed', { type: 'ok' });
       draw();
     }).catch((err) => toast(errorText(err), { type: 'err' })));
@@ -297,7 +297,7 @@ function departmentsCard() {
     if (!name) return;
     const maxSort = Math.max(0, ...state.departments.map((d) => d.sort));
     await api.addDepartment(name, maxSort + 1);
-    await loadDepartments();
+    await loadDepartments(true);
     add.value = '';
     toast('Department added', { type: 'ok' });
     draw();

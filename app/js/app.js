@@ -9,12 +9,7 @@ import { renderAdmin, cleanLinkedInUrl } from './views/admin-posts.js';
 import { syncPush } from './push.js';
 
 const root = document.getElementById('app');
-
-// GitHub Pages cannot send X-Frame-Options or frame-ancestors, so refuse to run inside another site's frame.
-if (window.top !== window.self) {
-  root.replaceChildren();
-  window.top.location.replace(window.self.location.href);
-}
+// Frame-busting lives in boot.js so it runs before anything else loads.
 
 window.addEventListener('error', (e) => api.logClientError(e.message, e.error?.stack));
 window.addEventListener('unhandledrejection', (e) => api.logClientError(e.reason?.message ?? String(e.reason), e.reason?.stack));
@@ -134,11 +129,16 @@ function captureShare() {
 }
 
 function watchEnvironment() {
-  navigator.serviceWorker?.addEventListener('message', (e) => {
-    if (e.data?.type !== 'open') return;
-    const target = new URL(e.data.url, location.href);
+  const openFromNotification = (data) => {
+    if (data?.type !== 'open') return;
+    const target = new URL(data.url, location.href);
     if (target.origin === location.origin) location.hash = target.hash || '#/home';
-  });
+  };
+  navigator.serviceWorker?.addEventListener('message', (e) => openFromNotification(e.data));
+  // Events that fired while boot.js was still loading the app.
+  window.ampBoot?.release();
+  window.ampBoot?.swMessages.splice(0).forEach(openFromNotification);
+  state.installPrompt ??= window.ampBoot?.installPrompt ?? null;
   window.addEventListener('hashchange', render);
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'visible') return;
@@ -163,9 +163,10 @@ async function boot() {
   watchEnvironment();
   const local = ['localhost', '127.0.0.1'].includes(location.hostname);
   if ('serviceWorker' in navigator && !local) navigator.serviceWorker.register('sw.js').catch(() => {});
-  const departments = loadDepartments().catch(() => {});
+  // Start the department list early but never wait for it: the join form fills its dropdown when it arrives,
+  // so the sign-in screen paints without a network round trip (slow-phone first paint, 2026-12-15).
+  loadDepartments().catch(() => {});
   state.session = await api.getSession();
-  if (!state.session) await departments;
   api.onAuthChange((session) => {
     const changedUser = session?.user?.id !== state.session?.user?.id;
     state.session = session;

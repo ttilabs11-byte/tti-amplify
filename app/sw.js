@@ -1,8 +1,8 @@
 // Offline shell: cache the app files, never the API. Bump VERSION on every deploy.
-const VERSION = 'amplify-v9';
+const VERSION = 'amplify-v10';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/app.css', './vendor/supabase.js',
-  './js/app.js', './js/api.js', './js/store.js', './js/ui.js', './js/push.js', './icons/badge-96.png',
+  './js/boot.js', './js/app.js', './js/api.js', './js/store.js', './js/ui.js', './js/push.js', './icons/badge-96.png',
   './js/views/auth.js', './js/views/home.js', './js/views/me.js', './js/views/admin-posts.js', './js/views/admin-people.js', './js/views/onboarding.js', './js/views/insights.js',
   './icons/mark.webp', './icons/logo-ondark.webp', './icons/icon-192.png', './icons/favicon-64.png',
   './fonts/inter-latin.woff2', './fonts/bricolage-grotesque-latin.woff2',

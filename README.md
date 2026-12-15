@@ -52,7 +52,7 @@ CSV exports for their own department only. The database enforces the scope.
 ## How it works
 | Part | Technology |
 |---|---|
-| App | Vanilla ES modules with no build step (`app/`). A service worker caches the shell, and the manifest adds install, a share target and shortcuts. |
+| App | Vanilla ES modules with no build step (`app/`). `js/boot.js` paints the splash first, then loads the Supabase bundle and `js/app.js`, so a slow phone isn't left on a blank screen while the bundle compiles (2026-12-15). A service worker caches the shell, and the manifest adds install, a share target and shortcuts. |
 | Data and logins | Supabase project `tti-amplify` (ap-south-1): Postgres with row-level security, Auth, and Realtime for new posts. |
 | Sign-up | Edge Function `signup` checks the company code on the server and creates a confirmed user. No email server is needed. |
 | Admin actions | Edge Function `admin` handles codes, password resets, roles and access, and checks the caller is an active admin. |

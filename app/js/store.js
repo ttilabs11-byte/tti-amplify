@@ -55,9 +55,17 @@ export function inWindow(post) {
 export const livePosts = () => state.posts.filter((p) => !p.archived);
 export const deptName = (id) => state.departments.find((d) => d.id === id)?.name ?? 'No department';
 
-export async function loadDepartments() {
-  state.departments = await api.getDepartments();
-  return state.departments;
+// Callers share one request while it is in flight (boot starts it, the join form may ask again).
+// Admin edits pass fresh = true so they never get a list fetched before their change.
+let departmentsLoading = null;
+export function loadDepartments(fresh = false) {
+  if (fresh) departmentsLoading = null;
+  if (departmentsLoading) return departmentsLoading;
+  const request = api.getDepartments()
+    .then((list) => { if (departmentsLoading === request) state.departments = list; return list; })
+    .finally(() => { if (departmentsLoading === request) departmentsLoading = null; });
+  departmentsLoading = request;
+  return request;
 }
 
 export async function loadCore() {
