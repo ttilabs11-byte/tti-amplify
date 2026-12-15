@@ -49,10 +49,28 @@ function showLoadError() {
   document.getElementById('app').replaceChildren(page);
 }
 
+// Fetched only after the first paint, so on a slow network the stylesheet and logo get the whole connection.
+const MODULES = ['app', 'api', 'store', 'ui', 'push', 'views/auth', 'views/home', 'views/me'];
+const LATER_MODULES = ['views/onboarding', 'views/admin-posts', 'views/admin-people', 'views/insights'];
+const FONTS = ['inter-latin', 'bricolage-grotesque-latin'];
+const link = (props) => document.head.append(Object.assign(document.createElement('link'), props));
+function preloadModules() {
+  MODULES.forEach((m) => link({ rel: 'modulepreload', href: `js/${m}.js` }));
+  LATER_MODULES.forEach((m) => link({ rel: 'modulepreload', href: `js/${m}.js`, fetchPriority: 'low' }));
+}
+// Fonts are first needed by the screen app.js draws, so they wait until the Supabase bundle is in.
+function preloadFonts() {
+  FONTS.forEach((f) => link({ rel: 'preload', as: 'font', type: 'font/woff2', crossOrigin: 'anonymous', href: `fonts/${f}.woff2` }));
+}
+
 if (!framed) {
   afterPaint()
-    .then(() => loadScript('vendor/supabase.js'))
-    .then(() => import('./app.js'))
+    .then(() => {
+      const supabase = loadScript('vendor/supabase.js');
+      preloadModules();
+      return supabase;
+    })
+    .then(() => { preloadFonts(); return import('./app.js'); })
     .catch((err) => {
       console.error('TTI Amplify failed to start', err);
       showLoadError();

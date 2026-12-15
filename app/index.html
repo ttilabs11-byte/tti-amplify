@@ -12,29 +12,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Amplify">
-  <!-- The first paint needs the stylesheet, so it is requested before the preloads. -->
   <link rel="stylesheet" href="css/app.css">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/favicon-64.png" sizes="64x64">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="icons/logo-ondark.webp" as="image" fetchpriority="high">
   <link rel="preconnect" href="https://fuhnyjmbjzjflxylxakw.supabase.co" crossorigin>
-  <!-- Fetch the whole module graph in parallel instead of a 4-level import waterfall. -->
-  <link rel="modulepreload" href="js/app.js">
-  <link rel="modulepreload" href="js/api.js">
-  <link rel="modulepreload" href="js/store.js">
-  <link rel="modulepreload" href="js/ui.js">
-  <link rel="modulepreload" href="js/push.js">
-  <link rel="modulepreload" href="js/views/auth.js">
-  <link rel="modulepreload" href="js/views/home.js">
-  <link rel="modulepreload" href="js/views/me.js">
-  <link rel="modulepreload" href="js/views/onboarding.js" fetchpriority="low">
-  <link rel="modulepreload" href="js/views/admin-posts.js" fetchpriority="low">
-  <link rel="modulepreload" href="js/views/admin-people.js" fetchpriority="low">
-  <link rel="modulepreload" href="js/views/insights.js" fetchpriority="low">
-  <link rel="preload" href="vendor/supabase.js" as="script" fetchpriority="low">
+  <!-- Only the stylesheet, logo and boot.js load before the first paint; boot.js fetches the Supabase bundle and the
+       whole module graph (in parallel, no import waterfall) right after it, then the fonts. -->
   <script src="js/boot.js" type="module"></script>
 </head>
 <body>
