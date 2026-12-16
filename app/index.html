@@ -6,19 +6,22 @@
   <title>TTI Amplify</title>
   <meta name="description" content="Open, engage and confirm every Tti LinkedIn post.">
   <meta name="theme-color" content="#12224A">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://fuhnyjmbjzjflxylxakw.supabase.co; connect-src 'self' https://fuhnyjmbjzjflxylxakw.supabase.co wss://fuhnyjmbjzjflxylxakw.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-bKU69TT1o1tWINjB+FgZoWbFKPBmLZTRU2vLiEjxGk8='; font-src 'self'; img-src 'self' data: https://fuhnyjmbjzjflxylxakw.supabase.co; connect-src 'self' https://fuhnyjmbjzjflxylxakw.supabase.co wss://fuhnyjmbjzjflxylxakw.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Amplify">
-  <link rel="stylesheet" href="css/app.css">
+  <!-- Splash styles inline (allowed by the sha256 in the CSP: recompute it if this changes) so the first paint
+       waits for no stylesheet; boot.js loads css/app.css right after the paint, before the app draws. -->
+  <style>body{margin:0;background:#0B1630}.boot{min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#0B1630;font-family:system-ui,sans-serif}.boot img{width:min(300px,80%);height:auto;animation:breathe 1.6s cubic-bezier(.65,0,.35,1) infinite}@keyframes breathe{50%{opacity:.55;transform:scale(.96)}}@media (prefers-reduced-motion:reduce){.boot img{animation:none}}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
+  <noscript><link rel="stylesheet" href="css/app.css"></noscript>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/favicon-64.png" sizes="64x64">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="preload" href="icons/logo-ondark.webp" as="image" fetchpriority="high">
   <link rel="preconnect" href="https://fuhnyjmbjzjflxylxakw.supabase.co" crossorigin>
-  <!-- Only the stylesheet, logo and boot.js load before the first paint; boot.js fetches the Supabase bundle and the
+  <!-- Only the logo and boot.js load before the first paint; boot.js fetches the stylesheet, the Supabase bundle and the
        whole module graph (in parallel, no import waterfall) right after it, then the fonts. -->
   <script src="js/boot.js" type="module"></script>
 </head>

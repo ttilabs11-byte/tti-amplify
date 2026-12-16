@@ -20,6 +20,14 @@ const afterPaint = () => new Promise((resolve) => {
   setTimeout(resolve, 500); // background tabs pause animation frames; don't wait on them
 });
 
+let stylesReady = false;
+const loadStyle = (href) => new Promise((resolve, reject) => {
+  const sheet = Object.assign(document.createElement('link'), { rel: 'stylesheet', href });
+  sheet.onload = () => { stylesReady = true; resolve(); };
+  sheet.onerror = () => reject(new Error(`Could not load ${href}`));
+  document.head.append(sheet);
+});
+
 const loadScript = (src) => new Promise((resolve, reject) => {
   const script = document.createElement('script');
   script.src = src;
@@ -45,6 +53,7 @@ function showLoadError() {
   const page = document.createElement('div');
   page.className = 'page';
   page.style.paddingTop = '80px';
+  if (!stylesReady) page.style.color = '#fff'; // still on the navy splash without app.css
   page.append(box);
   document.getElementById('app').replaceChildren(page);
 }
@@ -66,9 +75,10 @@ function preloadFonts() {
 if (!framed) {
   afterPaint()
     .then(() => {
+      const styles = loadStyle('css/app.css'); // the splash has its own inline styles; the app needs these
       const supabase = loadScript('vendor/supabase.js');
       preloadModules();
-      return supabase;
+      return Promise.all([styles, supabase]);
     })
     .then(() => { preloadFonts(); return import('./app.js'); })
     .catch((err) => {
